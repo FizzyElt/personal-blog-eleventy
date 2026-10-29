@@ -16,11 +16,11 @@ permalink: "/tech/tool/index.html"
 - eza
 - bat
 - [VSCode/VSCodium](#vscode)
+- [mise](https://mise.jdx.dev/)
 
 ## Language
 
 - JS/TS
-  - [n (Node version management)](https://github.com/tj/n)
   - [nodejs](https://nodejs.org/)
   - [bun](https://bun.com/)
 - [OCaml](https://ocaml.org)
@@ -39,12 +39,19 @@ UI 顏色
     "activityBar.activeBorder": "#ffffff",
     "activityBar.foreground": "#ffffff",
     "statusBar.background": "#20686d",
-    "tab.inactiveBackground": "#222222",
     "statusBar.foreground": "#ffffff",
-    "activityBarBadge.background": "#00864e",
     "statusBar.border": "#00000000",
+    "tab.inactiveBackground": "#222222",
     "tab.activeBackground": "#284049",
-    "tab.activeBorderTop": "#a6ff00"
+    "tab.activeBorderTop": "#a6ff00",
+    "activityBarBadge.background": "#00864e",
+
+    "modernActivityBarItem.activeBackground": "#026881",
+    "modernActivityBar.background": "#2a384e",
+    "modernActivityBar.inactiveBackground": "#2a384e",
+    "modernEditorTab.activeBackground": "#284049",
+    "modernEditorTab.inactiveBackground": "#222222",
+    "modernActivityBar.foreground": "#ffffff",
   },
   "editor.tokenColorCustomizations": {
     "textMateRules": [
