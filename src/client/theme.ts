@@ -63,7 +63,12 @@ document.addEventListener("DOMContentLoaded", () => {
     bird.querySelectorAll("style, .facets").forEach((element) => element.remove());
     bird.setAttribute("stroke-width", "46");
     bird.setAttribute("viewBox", "80 70 944 944");
-    bird.querySelector("g")?.removeAttribute("stroke-width");
+    bird.querySelector("g[stroke-width]")?.removeAttribute("stroke-width");
+    const fills = bird.querySelectorAll(".ink");
+    for (const polygon of bird.querySelectorAll<SVGPolygonElement>("polygon[data-small]")) {
+        polygon.setAttribute("points", polygon.dataset.small!);
+        delete polygon.dataset.small;
+    }
     const paths = bird.querySelectorAll("path");
     paths.forEach((path) => {
         if (path.dataset.small) {
@@ -87,6 +92,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     String(Math.max(0, Math.min(1, 1 - (frame - index * 2) / 10))),
                 );
             });
+            for (const fill of fills) {
+                fill.setAttribute(
+                    "fill-opacity",
+                    String(Math.max(0, Math.min(1, (frame - 8) / 5))),
+                );
+            }
             icon.href = "data:image/svg+xml," + encodeURIComponent(bird.outerHTML);
             if (++frame <= 16) timer = window.setTimeout(update, 100);
         };
