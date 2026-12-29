@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" fill-rule="evenodd" class="bird-small">
+  <style>
+    .bird-small { color: #263642; }
+    @media (prefers-color-scheme: dark) {
+      .bird-small { color: #e6f3fa; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .bird-small path {
+        stroke-dasharray: 1;
+        animation: trace-small 1.2s ease-in-out both;
+      }
+    }
+    @keyframes trace-small {
+      0% { stroke-dashoffset: 1; fill-opacity: 0; }
+      60% { fill-opacity: 0; }
+      100% { stroke-dashoffset: 0; fill-opacity: 1; }
+    }
+  </style>
+  <path stroke="currentColor" stroke-width=".7" pathLength="1" d="M20 6 13 8 25 21 21 20 31 31 16 22 10 21Q1 19 2 11L3 6Q4 1 9 1Q13 1 15 4ZM12.5 5A1.75 1.75 0 1 0 9 5A1.75 1.75 0 1 0 12.5 5Z"/>
+</svg>

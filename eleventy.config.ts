@@ -124,7 +124,7 @@ export default async function config(eleventyConfig: UserConfig) {
     });
 
     // 資源：瀏覽器程式編譯、檔案監看與靜態檔案複製。
-    eleventyConfig.addWatchTarget("src/assets/favicon.svg");
+    eleventyConfig.addWatchTarget("src/assets/favicon*.svg");
     eleventyConfig.addWatchTarget("src/client/**/*.ts");
     eleventyConfig.addWatchTarget("lib/**/*.ts");
     eleventyConfig.addWatchTarget("scripts/build-client.ts");
