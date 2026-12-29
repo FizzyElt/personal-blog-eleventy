@@ -61,9 +61,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const bird = source.cloneNode(true) as SVGSVGElement;
     bird.querySelectorAll("style, .facets").forEach((element) => element.remove());
-    bird.setAttribute("stroke-width", "5");
+    bird.setAttribute("stroke-width", "46");
+    bird.setAttribute("viewBox", "80 70 944 944");
     bird.querySelector("g")?.removeAttribute("stroke-width");
     const paths = bird.querySelectorAll("path");
+    paths.forEach((path) => {
+        if (path.dataset.small) {
+            path.setAttribute("d", path.dataset.small);
+            delete path.dataset.small;
+        }
+        path.removeAttribute("stroke-width");
+    });
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer: number | undefined;
 
