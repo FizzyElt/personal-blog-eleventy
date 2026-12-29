@@ -10,8 +10,8 @@ permalink: "/tech/tool/index.html"
 - [Wezterm](#wezterm)
 - zsh
 - [zinit](https://github.com/zdharma-continuum/zinit)
-  - [zdharma-continuum/fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting)
-  - [zsh-users/zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
+    - [zdharma-continuum/fast-syntax-highlighting](https://github.com/zdharma-continuum/fast-syntax-highlighting)
+    - [zsh-users/zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
 - [starship](#starship)
 - eza
 - bat
@@ -21,8 +21,8 @@ permalink: "/tech/tool/index.html"
 ## Language
 
 - JS/TS
-  - [nodejs](https://nodejs.org/)
-  - [bun](https://bun.com/)
+    - [nodejs](https://nodejs.org/)
+    - [bun](https://bun.com/)
 - [OCaml](https://ocaml.org)
 - [Rust](https://rust-lang.org/)
 - [Lean](https://lean-lang.org/)
@@ -33,47 +33,47 @@ UI 顏色
 
 ```json title="settings.json"
 {
-  "workbench.colorCustomizations": {
-    "activityBar.background": "#2a384e",
-    "activityBar.activeBackground": "#026881",
-    "activityBar.activeBorder": "#ffffff",
-    "activityBar.foreground": "#ffffff",
-    "statusBar.background": "#20686d",
-    "statusBar.foreground": "#ffffff",
-    "statusBar.border": "#00000000",
-    "tab.inactiveBackground": "#222222",
-    "tab.activeBackground": "#284049",
-    "tab.activeBorderTop": "#a6ff00",
-    "activityBarBadge.background": "#00864e",
+    "workbench.colorCustomizations": {
+        "activityBar.background": "#2a384e",
+        "activityBar.activeBackground": "#026881",
+        "activityBar.activeBorder": "#ffffff",
+        "activityBar.foreground": "#ffffff",
+        "statusBar.background": "#20686d",
+        "statusBar.foreground": "#ffffff",
+        "statusBar.border": "#00000000",
+        "tab.inactiveBackground": "#222222",
+        "tab.activeBackground": "#284049",
+        "tab.activeBorderTop": "#a6ff00",
+        "activityBarBadge.background": "#00864e",
 
-    "modernActivityBarItem.activeBackground": "#026881",
-    "modernActivityBar.background": "#2a384e",
-    "modernActivityBar.inactiveBackground": "#2a384e",
-    "modernEditorTab.activeBackground": "#284049",
-    "modernEditorTab.inactiveBackground": "#222222",
-    "modernActivityBar.foreground": "#ffffff",
-  },
-  "editor.tokenColorCustomizations": {
-    "textMateRules": [
-      {
-        "name": "One Dark italic",
-        "scope": [
-          "comment",
-          "entity.other.attribute-name",
-          "keyword",
-          "markup.underline.link",
-          "storage.modifier",
-          "storage.type",
-          "string.url",
-          "variable.language.super",
-          "variable.language.this"
-        ],
-        "settings": {
-          "fontStyle": "italic"
-        }
-      }
-    ]
-  }
+        "modernActivityBarItem.activeBackground": "#026881",
+        "modernActivityBar.background": "#2a384e",
+        "modernActivityBar.inactiveBackground": "#2a384e",
+        "modernEditorTab.activeBackground": "#284049",
+        "modernEditorTab.inactiveBackground": "#222222",
+        "modernActivityBar.foreground": "#ffffff"
+    },
+    "editor.tokenColorCustomizations": {
+        "textMateRules": [
+            {
+                "name": "One Dark italic",
+                "scope": [
+                    "comment",
+                    "entity.other.attribute-name",
+                    "keyword",
+                    "markup.underline.link",
+                    "storage.modifier",
+                    "storage.type",
+                    "string.url",
+                    "variable.language.super",
+                    "variable.language.this"
+                ],
+                "settings": {
+                    "fontStyle": "italic"
+                }
+            }
+        ]
+    }
 }
 ```
 

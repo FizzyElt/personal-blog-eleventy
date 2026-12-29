@@ -35,11 +35,11 @@ impl Executor {
   fn run(&self) {
     while let Ok(task) = self.ready_queue.recv() {
       let mut future_slot = task.future.lock().unwrap();
-      
+
       if let Some(mut future) = future_slot.take() {
         let waker = waker_ref(&task);
         let context = &mut Context::from_waker(&*waker);
-        
+
         if future.as_mut().poll(context).is_pending() {
             *future_slot = Some(future);
         }
@@ -49,7 +49,7 @@ impl Executor {
 }
 ```
 
-#### Spawner 
+#### Spawner
 
 主要作為執行 async 區塊作第一次的 poll（讓 Executor 傳遞 `waker`），不然永遠無法有機會被喚醒。
 
@@ -74,7 +74,7 @@ impl Spawner {
 
 #### Task
 
-每次執行一個 async 區塊或函式就會產生一個對應的 task 做儲存，當 `async` 區塊或函式完成時會呼叫  `wake`，而對應的 task （實作 `ArcWake` trait）將重新把自己丟到 executor 作  `poll` ，完成一個非同步操作。
+每次執行一個 async 區塊或函式就會產生一個對應的 task 做儲存，當 `async` 區塊或函式完成時會呼叫 `wake`，而對應的 task （實作 `ArcWake` trait）將重新把自己丟到 executor 作 `poll` ，完成一個非同步操作。
 
 ```rust
 struct Task {
@@ -125,7 +125,7 @@ fn main() {
   });
 
   let waker = waker_ref::<Task>(&task);
-  
+
   let cloned_waker = waker.clone();
 
   thread::spawn(move || {
@@ -139,4 +139,5 @@ fn main() {
 ```
 
 ---
+
 以上就是針對 Rust 非同步的簡易解析，如果想知道更詳細，我推薦去看 [Rust RFC 2592 futures](https://rust-lang.github.io/rfcs/2592-futures.html)，裡面完整的說明 Future 的設計思路，並且該 RFC 也在翻譯中，敬請期待。

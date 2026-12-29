@@ -6,7 +6,6 @@ description: "2023 對我的思維產生影響的話"
 tags: []
 ---
 
-
 > 相信自己或任何一種信仰，會帶給你缺乏清晰的自信\
 > <https://www.youtube.com/watch?v=BRSW_akcpxY>
 

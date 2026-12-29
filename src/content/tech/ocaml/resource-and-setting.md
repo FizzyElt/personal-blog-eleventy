@@ -1,8 +1,8 @@
 ---
 title: "OCaml 相關資源設定"
 description: "OCaml 相關資源及設定"
-tags: 
-  - OCaml
+tags:
+    - OCaml
 permalink: "/tech/ocaml/resource-and-setting/index.html"
 ---
 
@@ -19,7 +19,6 @@ permalink: "/tech/ocaml/resource-and-setting/index.html"
 ## Books
 
 - [Learn Programming with OCaml](https://usr.lmf.cnrs.fr/lpo/)
-
 
 ## Tools
 

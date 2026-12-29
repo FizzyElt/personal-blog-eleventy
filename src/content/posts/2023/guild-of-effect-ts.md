@@ -17,12 +17,12 @@ tags: ["Typescript", "Functional-Programming"]
 Effect-ts 本身並不是一大包的函式庫，而是有各種不同用途的函式庫組在一起，我挑幾個最核心最常用的出來。
 
 - [effect](https://github.com/Effect-TS/effect)
-  - 基於 Fiber 模型處裡非同步任務的 runtime
-  - 將 fp-ts 本身非同步部份 (`Task`) 拔除只留基本的資料結構的函式庫，也有做一些優化(型別、函式等等)
+    - 基於 Fiber 模型處裡非同步任務的 runtime
+    - 將 fp-ts 本身非同步部份 (`Task`) 拔除只留基本的資料結構的函式庫，也有做一些優化(型別、函式等等)
 - [@effect/match](https://github.com/effect-ts/match)\
-   就是 pattern matching，懂得都懂 🙃
+  就是 pattern matching，懂得都懂 🙃
 - [@effect/schema](https://github.com/Effect-TS/schema)\
-    資料結構建模、驗證，跟 zod、yup 相似
+  資料結構建模、驗證，跟 zod、yup 相似
 
 ### 我用了 Effect-ts 生態系的哪部份 ?
 
@@ -71,20 +71,20 @@ fp-ts 比較像 lodash, ramda 那種 library，單獨使用並不會對整體程
 這裡示範一個引用 Context 的函數，而我們來觀察這個函數回傳的 **Requirements** 型別上會是 `number` (`NumberService` 所存放的型別)。
 
 ```typescript
-import { Context, Effect, identity, pipe } from 'effect'
+import { Context, Effect, identity, pipe } from "effect";
 
 const NumberService = Context.Tag<number>();
 
 const getNumber = NumberService.pipe(Effect.map(identity));
 
 // () => Effect<number, never, number>
-const foo = () => getNumber
+const foo = () => getNumber;
 ```
 
 到此還沒結束，真正有趣的是執行的時候。今天一個 foo 這個函數執行時並不是真的執行，而是產生一個 Effect `program`，你必須再將這個 `program` 用 `Effect.runSync`, `Effect.runPromise` 等函數幫你執行。
 
 ```typescript
-const program = foo()
+const program = foo();
 
 Effect.runSync(program);
 ```
@@ -94,9 +94,7 @@ Effect.runSync(program);
 所以現在要提供實際的值給 `program` ：
 
 ```typescript
-const program = foo().pipe(
-  Effect.provideService(NumberService, NumberService.of(1))
-  );
+const program = foo().pipe(Effect.provideService(NumberService, NumberService.of(1)));
 
 Effect.runSync(program);
 ```
@@ -105,7 +103,7 @@ Effect.runSync(program);
 
 這某種程度上防止開發者忘記帶入共享狀態的值，在使用上也不用自己特別標注 `Requirements`，只要你有使用，`Effect` 會自動幫你推導出來，甚至可以同時有多個存在。
 
-### Option, Either 自動切換成 Effect 
+### Option, Either 自動切換成 Effect
 
 在我們一般認知中，`flatMap` 函式只能與自己相同型別函數作串連，如 Option, Either
 
@@ -114,7 +112,10 @@ M\ a \to (a \to M\ b) \to M\ b
 $$
 
 ```typescript
-const result = pipe(Option.some(20), Option.flatMap((n) => Option.some(n * 2)))
+const result = pipe(
+    Option.some(20),
+    Option.flatMap((n) => Option.some(n * 2)),
+);
 ```
 
 而 `Effect` 的 `flatMap` 是允許帶入 `(a : A) ⇒ Option<B>` 跟 `(a : A) ⇒ Either<E, B>` 函式的，**Either** 的 `Left`, `Right` 與 **Effect** 的 `Error`, `Value` 對應，而 **Option** 的 `none` 在 **Effect** 會被轉成 `NoSuchElementException`。

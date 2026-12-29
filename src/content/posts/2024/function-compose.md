@@ -14,13 +14,14 @@ tags: ["Functional-Programming"]
 
 ```javascript
 const filterEmpty = (arr) => {
-    return filter(arr, (value) => !!value)
-}
+    return filter(arr, (value) => !!value);
+};
 ```
 
 但這個範例比較簡單，我們實做一個將 16 位卡號的字串每 4 位中間加上 dash 的函數
 
 步驟是
+
 1. 將字串切成字元陣列
 2. 將字元陣列每四個分成一組
 3. 將四個字元的陣列合併成字串
@@ -137,23 +138,23 @@ const formatCardCompose = flow(
 
 ```typescript
 // normal
-const normal = (A, B, C) => D
+const normal = (A, B, C) => D;
 normal(a, b, c);
 
 // currying
-const currying = A => B => C => D
+const currying = (A) => (B) => (C) => D;
 // B => C => D
-const rest = currying(a)
+const rest = currying(a);
 // C => D
-const restB = rest(b)
+const restB = rest(b);
 // result D
-const result = restB(c)
+const result = restB(c);
 
 // 只先帶兩個，你會得到 C => D
-const fn = currying(a)(b)
+const fn = currying(a)(b);
 
 // 全部帶完拿結果 D
-const result = currying(a)(b)(c)
+const result = currying(a)(b)(c);
 ```
 
 原本我們在每個步驟做函數型別的要求假設是 `A => C` 而你的函數是 `(A, B) => C` ，B 是你已知並且要帶的參數，而你被要求兩個參數要同時放才能得到結果，所以我們一直在做包裝的動作好讓我們把 A 跟 B 一起放進去
@@ -165,45 +166,35 @@ A => ((A, B) => C)(A, B)
 以 `chunk` 為例，假設我想得到一個 `A => C` 的函數，但是 `chunk` 本身是個 `(A, B) => C` 函數，唯一先給 `B` 得到`A => C` 的方法就是重新封裝
 
 ```typescript
-const chunkOfFour = (arr) => chunk(arr, 4)
+const chunkOfFour = (arr) => chunk(arr, 4);
 ```
 
 但是重新封裝這件事讓我又回到一開始的命名問題，你得為這個函數想個名字，然後大部分這個函數其實一點都不通用，所以之前的範例會變成
 
 ```typescript
-const strToChars = (str: string) => split(str, "")
+const strToChars = (str: string) => split(str, "");
 
-const chunkOfFour = <T>(arr: T[]) => chunk(arr, 4)
+const chunkOfFour = <T>(arr: T[]) => chunk(arr, 4);
 
-const groupOfChunks = (charOfParts: string[][]) => map(charOfParts, (part) => join(part, ""))
+const groupOfChunks = (charOfParts: string[][]) => map(charOfParts, (part) => join(part, ""));
 
-const joinWithDash = (arr: string[]) => join(arr, "-")
+const joinWithDash = (arr: string[]) => join(arr, "-");
 
-const formatCardCompose = flow(
-    strToChars,
-    chunkOfFour,
-    groupOfChunks,
-    joinWithDash,
-);
+const formatCardCompose = flow(strToChars, chunkOfFour, groupOfChunks, joinWithDash);
 ```
 
 即便對函數柯理化依然沒辦法擺脫重複包裝的命運，因為第一個參數要求的是資料本身
 
 ```typescript
-const strToChars = (str: string) => split(str)("")
+const strToChars = (str: string) => split(str)("");
 
-const chunkOfFour = <T>(arr: T[]) => chunk(arr)(4)
+const chunkOfFour = <T>(arr: T[]) => chunk(arr)(4);
 
-const groupOfChunks = (charOfParts: string[][]) => map(charOfParts)((part) => join(part)(""))
+const groupOfChunks = (charOfParts: string[][]) => map(charOfParts)((part) => join(part)(""));
 
-const joinWithDash = (arr: string[]) => join(arr)("-")
+const joinWithDash = (arr: string[]) => join(arr)("-");
 
-const formatCardCompose = flow(
-    strToChars,
-    chunkOfFour,
-    groupOfChunks,
-    joinWithDash,
-);
+const formatCardCompose = flow(strToChars, chunkOfFour, groupOfChunks, joinWithDash);
 ```
 
 ### 將兩者結合
@@ -213,20 +204,15 @@ const formatCardCompose = flow(
 因此剛剛的組合函數可以變成這樣
 
 ```typescript
-import { split, chunk, map, join } from 'lodash/fp';
+import { split, chunk, map, join } from "lodash/fp";
 
-const formatCardComposeFp = flow(
-    split(""),
-    chunk(4),
-    map(join("")),
-    join("-"),
-);
+const formatCardComposeFp = flow(split(""), chunk(4), map(join("")), join("-"));
 ```
 
 除了利於做組合之外，因為可以只帶一部分參數生成另一個函數，這樣這個函數本身可以非常容易生成更多衍生函數出來
 
 ```typescript
-import { reduce } from 'lodash/fp'
+import { reduce } from "lodash/fp";
 
 const sum = reduce<number, number>((acc, x) => acc + x, 0);
 
@@ -239,6 +225,7 @@ const reverse = reduce((acc, x) => {
 ```
 
 https://fizzyelt.github.io/functional-programming/fp-0002.xml
+
 ## 使用場景？
 
 FP 以純函數與組合為核心出發，以上是將組合這件事變得容易的手段之一，如果在做組合這件事 FP 的函數是可以發揮的很好，但在一般情況下他會顯的不那麼直覺。
@@ -251,10 +238,10 @@ FP 以純函數與組合為核心出發，以上是將組合這件事變得容�
 
 ```typescript
 // ["1", "2", "3"]
-const res = split("", "123")
+const res = split("", "123");
 
 // ["1", "2", "3"]
-const res2 = split("")("123")
+const res2 = split("")("123");
 ```
 
 但是它依然走 data last 形式
@@ -262,7 +249,7 @@ const res2 = split("")("123")
 有些 FP 函式庫有對這個東西做特別處裡，讓 DX 更好，這裡以 Effect-ts `chunkOf` 為例
 
 ```typescript
-import { Array } from 'effect'
+import { Array } from "effect";
 // data first [[1, 2], [3, 4], [5, 6]]
 const res = Array.chunksOf([1, 2, 3, 4, 5, 6], 2);
 

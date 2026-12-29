@@ -4,9 +4,9 @@ permalink: "/posts/mixing-react-and-svelte-components/index.html"
 description: 在 React 內嵌入 Svelte 元件，並解決狀態同步的方法。
 date: 2025-08-31
 tags:
-  - Front-End
-  - Svelte
-  - React
+    - Front-End
+    - Svelte
+    - React
 ---
 
 前端多框架融合本身一直都是可能的，當然一般情況下肯定是不建議的，畢竟多一個框架就多一份維護成本。但有時候在特定情境下，我們不得不這麼做。
@@ -53,27 +53,27 @@ import { memo, useLayoutEffect, useRef } from "react";
 import { type Component, mount } from "svelte";
 
 export const createSvelteComponent = <Props extends Record<string, any>>(
-  component: Component<Props>,
+    component: Component<Props>,
 ) => {
-  function SvComponent(props: Props) {
-    const ref = useRef<HTMLDivElement>(null);
+    function SvComponent(props: Props) {
+        const ref = useRef<HTMLDivElement>(null);
 
-    useLayoutEffect(() => {
-      while (ref.current?.firstChild) {
-        ref.current.firstChild.remove();
-      }
+        useLayoutEffect(() => {
+            while (ref.current?.firstChild) {
+                ref.current.firstChild.remove();
+            }
 
-      if (ref.current) {
-        mount(component, { target: ref.current, props });
-      }
-    }, []);
+            if (ref.current) {
+                mount(component, { target: ref.current, props });
+            }
+        }, []);
 
-    return <div ref={ref}></div>;
-  }
+        return <div ref={ref}></div>;
+    }
 
-  SvComponent.displayName = component.name;
+    SvComponent.displayName = component.name;
 
-  return memo(SvComponent);
+    return memo(SvComponent);
 };
 ```
 
@@ -93,30 +93,30 @@ export default ReactDemo;
 
 ```ts
 export const createShareValue = <T>(value: T) => {
-  const writableValue = writable(value);
-  const sub = (callback: Subscriber<T>) => {
-    const unsub = writableValue.subscribe(callback);
+    const writableValue = writable(value);
+    const sub = (callback: Subscriber<T>) => {
+        const unsub = writableValue.subscribe(callback);
 
-    return unsub;
-  };
+        return unsub;
+    };
 
-  const getter = () => get(writableValue);
+    const getter = () => get(writableValue);
 
-  const useStore = () => {
-    const value = useSyncExternalStore(sub, getter);
+    const useStore = () => {
+        const value = useSyncExternalStore(sub, getter);
 
-    const set = useCallback((v: SetStateAction<T>) => {
-      if (typeof v === "function") {
-        return writableValue.update(v as Updater<T>);
-      }
+        const set = useCallback((v: SetStateAction<T>) => {
+            if (typeof v === "function") {
+                return writableValue.update(v as Updater<T>);
+            }
 
-      return writableValue.set(v);
-    }, []);
+            return writableValue.set(v);
+        }, []);
 
-    return [value, set] as const;
-  };
+        return [value, set] as const;
+    };
 
-  return [writableValue, useStore] as const;
+    return [writableValue, useStore] as const;
 };
 
 // create new share value
@@ -127,7 +127,7 @@ Svelte 可以直接拿 `countStore` 來使用，也能做更新，所以不需�
 
 ```svelte
 <script lang="ts">
-  import { countStore } from "./store"; 
+  import { countStore } from "./store";
 </script>
 
 <p>{$countStore}</p>
@@ -182,45 +182,45 @@ import { type Readable, readonly, type Writable, writable } from "svelte/store";
 
 // 多隔一層讓 Svelte 能直接監聽 props 物件
 type ReactSvProps<Props extends Record<string, any>> = {
-  props: Readable<Props>;
+    props: Readable<Props>;
 };
 
 export const createSvelteComponentStore = <Props extends Record<string, any>>(
-  component: Component<ReactSvProps<Props>>,
+    component: Component<ReactSvProps<Props>>,
 ) => {
-  function SvComponent(props: Props) {
-    const ref = useRef<HTMLDivElement>(null);
-    const propsRef = useRef<Writable<Props> | null>(null);
+    function SvComponent(props: Props) {
+        const ref = useRef<HTMLDivElement>(null);
+        const propsRef = useRef<Writable<Props> | null>(null);
 
-    if (!propsRef.current) {
-      propsRef.current = writable(props);
+        if (!propsRef.current) {
+            propsRef.current = writable(props);
+        }
+
+        useLayoutEffect(() => {
+            while (ref.current?.firstChild) {
+                ref.current.firstChild.remove();
+            }
+
+            if (ref.current && propsRef.current) {
+                mount(component, {
+                    target: ref.current,
+                    props: {
+                        props: readonly(propsRef.current),
+                    },
+                });
+            }
+        }, []);
+
+        useLayoutEffect(() => {
+            propsRef.current?.set(props);
+        }, [props]);
+
+        return <div ref={ref}></div>;
     }
 
-    useLayoutEffect(() => {
-      while (ref.current?.firstChild) {
-        ref.current.firstChild.remove();
-      }
+    SvComponent.displayName = component.name;
 
-      if (ref.current && propsRef.current) {
-        mount(component, {
-          target: ref.current,
-          props: {
-            props: readonly(propsRef.current),
-          },
-        });
-      }
-    }, []);
-
-    useLayoutEffect(() => {
-      propsRef.current?.set(props);
-    }, [props]);
-
-    return <div ref={ref}></div>;
-  }
-
-  SvComponent.displayName = component.name;
-
-  return memo(SvComponent);
+    return memo(SvComponent);
 };
 ```
 

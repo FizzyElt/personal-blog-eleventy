@@ -2,10 +2,9 @@
 title: "你以為 React Query 壞了，但其實沒有"
 permalink: "/posts/you-thought-react-query-was-broken-but-its-not/index.html"
 date: 2024-06-27
-description: "React Query 結構共享機制說明" 
-tags: ["Front-End","React-Query"]
+description: "React Query 結構共享機制說明"
+tags: ["Front-End", "React-Query"]
 ---
-
 
 我們已經理解 react-query 在什麼狀態下會怎麼取資料，如第一次結果回來前(loading) data 會是 undefined，而第二次發出請求時 data 會暫時給你前一次 cache 的值，直到請求成功，如此循環。
 
@@ -17,20 +16,22 @@ tags: ["Front-End","React-Query"]
 
 ```tsx
 function App() {
-  const status = useQuery({
-    queryKey: ["status"],
-    queryFn: fetchData,
-  });
+    const status = useQuery({
+        queryKey: ["status"],
+        queryFn: fetchData,
+    });
 
-  useEffect(() => {
-      console.log("data change", status.data);
-  }, [status.data]);
-  
-  return (<div>
-      <button type="button" onClick={() => status.refetch()}>
-        refetch
-      </button>
-  </div>);
+    useEffect(() => {
+        console.log("data change", status.data);
+    }, [status.data]);
+
+    return (
+        <div>
+            <button type="button" onClick={() => status.refetch()}>
+                refetch
+            </button>
+        </div>
+    );
 }
 ```
 
@@ -47,27 +48,27 @@ function App() {
 
 ```tsx
 function App() {
-  const [flag, setFlag] = useState(false);
+    const [flag, setFlag] = useState(false);
 
-  const status = useQuery({
-    queryKey: ["status", flag],
-    queryFn: fetchData,
-  });
+    const status = useQuery({
+        queryKey: ["status", flag],
+        queryFn: fetchData,
+    });
 
-  useEffect(() => {
-    console.log("data change", status.data, flag);
-  }, [status.data]);
+    useEffect(() => {
+        console.log("data change", status.data, flag);
+    }, [status.data]);
 
-  return (
-    <div>
-      <button type="button" onClick={() => setFlag(!flag)}>
-        click
-      </button>
-      <button type="button" onClick={() => status.refetch()}>
-        refetch
-      </button>
-    </div>
-  );
+    return (
+        <div>
+            <button type="button" onClick={() => setFlag(!flag)}>
+                click
+            </button>
+            <button type="button" onClick={() => status.refetch()}>
+                refetch
+            </button>
+        </div>
+    );
 }
 ```
 
@@ -77,7 +78,7 @@ function App() {
 
 ```typescript
 const fetchData = () => {
-  return Promise.resolve({ data: { name: "content" } });
+    return Promise.resolve({ data: { name: "content" } });
 };
 ```
 
@@ -90,16 +91,17 @@ const fetchData = () => {
 比對新舊資料將相異的資料更新，但相同的資料保留舊參考(Object, Array)，來舉幾個範例
 
 結構相同但部份資訊不同
+
 ```typescript
 const oldData = {
-    name: 'john',
-    age: 20
-}
+    name: "john",
+    age: 20,
+};
 
 const newData = {
-    name: 'john',
-    age: 30
-}
+    name: "john",
+    age: 30,
+};
 
 const result = replaceEqualDeep(oldData, newData);
 ```
@@ -107,7 +109,7 @@ const result = replaceEqualDeep(oldData, newData);
 ```mermaid
 flowchart TB
 	classDef changed stroke:#0f0
-	
+
 	subgraph result
 		direction TB
 		res[data]:::changed --> name[name]
@@ -125,24 +127,25 @@ flowchart TB
 綠框就是 oldData 與 newData 作結構共享後被異動的結構或值。
 
 我們把結構弄複雜一點
+
 ```typescript
 const oldData = {
-    name: 'john',
+    name: "john",
     age: 20,
     arr: [1, 2],
     subObj: {
-        data: "content"
-    }
-}
+        data: "content",
+    },
+};
 
 const newData = {
-    name: 'john',
+    name: "john",
     age: 20,
     arr: [1, 2, 3],
     subObj: {
-        data: "content"
-    }
-}
+        data: "content",
+    },
+};
 
 const result = replaceEqualDeep(oldData, newData);
 ```
@@ -150,7 +153,7 @@ const result = replaceEqualDeep(oldData, newData);
 ```mermaid
 flowchart LR
 	classDef changed stroke:#0f0
-	
+
 	subgraph result
 		direction TB
 		res[data]:::changed --> resName[name]
@@ -163,7 +166,7 @@ flowchart LR
 
 	subgraph "origin(oldData)"
 		direction TB
-		
+
 		old[data] --> oldName[name]
 		old[data] --> oldAge[age]
 		old[data] --> oldArr[arr]
@@ -179,11 +182,13 @@ flowchart LR
 哪些更新因為結構共享被省略了？
 
 第一個範例
+
 1. 第一次從 API 取到 data 時 `undefined -> data`
 2. ❌ 第二次重新 refetch 成功後拿到新值 `oldData -> newData`
 3. ❌ 第 N 次重新 refetch 成功後拿到新值 `oldData -> newData`
 
 第二個
+
 1. flag = `false` 情況下第一次從 API 取到 data 時 `undefined -> data(false)`
 2. flag 由 `false` 轉成 `true` 時重發 API 等待時間 `data(false) -> undefined`
 3. flag = `true` API 成功 `undefined -> data(true)`
@@ -193,39 +198,39 @@ flowchart LR
 7. ❌ flag = `true` API 成功 `cache data(true) -> newData(true)`
 8. 在 cache 未消失的情況一直切換都會是 4 ~ 7 的循環
 
-
 ## 還是太天真了
 
 今天在你的 useQuery 多了加了select 函數，情況又不一樣了，因為 react query 會自動再執行一次結構共享，只是時機點不同，所以一次的 data 更新總共會執行兩次，但在第一個範例你看不出差異，需要第二個範例才能察覺。
 
 ```tsx
 function App() {
-  const [flag, setFlag] = useState(false);
+    const [flag, setFlag] = useState(false);
 
-  const status = useQuery({
-    queryKey: ["status", flag],
-    queryFn: fetchData,
-    select: (v) => v // 新增 select 函數
-  });
+    const status = useQuery({
+        queryKey: ["status", flag],
+        queryFn: fetchData,
+        select: (v) => v, // 新增 select 函數
+    });
 
-  useEffect(() => {
-    console.log("data change", status.data, flag);
-  }, [status.data]);
+    useEffect(() => {
+        console.log("data change", status.data, flag);
+    }, [status.data]);
 
-  return (
-    <div>
-      <button type="button" onClick={() => setFlag(!flag)}>
-        click
-      </button>
-      <button type="button" onClick={() => status.refetch()}>
-        refetch
-      </button>
-    </div>
-  );
+    return (
+        <div>
+            <button type="button" onClick={() => setFlag(!flag)}>
+                click
+            </button>
+            <button type="button" onClick={() => status.refetch()}>
+                refetch
+            </button>
+        </div>
+    );
 }
 ```
 
 在試著去切換你會發現有哪些更新被省略了
+
 1. flag = `false` 情況下第一次從 API 取到 data 時 `undefined -> data(false)`
 2. flag 由 `false` 轉成 `true` 時重發 API 等待時間 `data(false) -> undefined`
 3. flag = `true` API 成功 `undefined -> data(true)`
@@ -265,6 +270,7 @@ flowchart TB
 ## 相關連結
 
 重點參考函數
+
 - [useBaseQuery](https://github.com/TanStack/query/blob/main/packages/react-query/src/useBaseQuery.ts)
     - `observer.getOptimisticResult`
     - `observer.getCurrentResult`
@@ -279,5 +285,3 @@ flowchart TB
 - [query](https://github.com/TanStack/query/blob/main/packages/query-core/src/query.ts)
     - `fetch`
     - `setData`
-
-

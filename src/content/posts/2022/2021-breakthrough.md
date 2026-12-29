@@ -2,7 +2,7 @@
 title: "2021 個人成長"
 permalink: "/posts/2021-breakthrough/index.html"
 date: 2022-03-02
-description: "記錄2021年的成長突破" 
+description: "記錄2021年的成長突破"
 tags: ["成長"]
 ---
 

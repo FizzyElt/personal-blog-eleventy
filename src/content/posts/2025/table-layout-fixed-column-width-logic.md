@@ -2,9 +2,9 @@
 title: "table layout fixed 欄寬分配邏輯"
 permalink: "/posts/table-layout-fixed-column-width-logic/index.html"
 date: 2025-03-27
-description: "table layout fixed 的情況下瀏覽器如何分配欄寬" 
-tags: 
-  - Front-End
+description: "table layout fixed 的情況下瀏覽器如何分配欄寬"
+tags:
+    - Front-End
 ---
 
 在 table layout 設定為 fixed 的情況下如何分配欄寬，MDN 說明有點模糊，所以在此作詳細分析不同情境下欄寬分配邏輯
@@ -16,6 +16,7 @@ tags:
 ## 所有欄都有設定欄寬
 
 條件
+
 - 表格寬度本身受外部寬度限縮或是本身有設定寬度
 - 每欄都有設定自己的寬度(th 或 td)
 
@@ -30,6 +31,7 @@ tags:
 `自身欄寬 + ((自身欄寬 * 未分配寬) / 欄寬總和)`
 
 所以每欄依序為
+
 1. 100 + ((100 * 100) / 700) = 114.2857...
 2. 150 + ((150 * 100) / 700) = 171.4285...
 3. 150 + ((150 * 100) / 700) = 171.4285...
@@ -47,6 +49,7 @@ firefox, chrome 都是這邏輯，safari 雖然也是但計算上有些微誤差
 ## 只有部分欄設定固定欄寬
 
 條件
+
 - 表格寬度本身受外部寬度限縮或是本身有設定寬度
 - 只有部分欄有設定自己的寬度(th 或 td)
 

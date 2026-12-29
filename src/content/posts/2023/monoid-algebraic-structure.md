@@ -42,7 +42,7 @@ $$\exists e\in M, \forall a\in M\ \ a \bullet e = a\ \rm{and} \ e\bullet a=a$$
 
 ```typescript
 interface Monoid<A> extends Semigroup<A> {
-  readonly empty: A
+    readonly empty: A;
 }
 ```
 
@@ -51,7 +51,7 @@ interface Monoid<A> extends Semigroup<A> {
 我們依然可以定義一個數字加法
 
 ```typescript
-import { Monoid } from 'fp-ts/Monoid';
+import { Monoid } from "fp-ts/Monoid";
 
 const MagmaAdd: Monoid<number> = {
     concat: (first, second) => first + second,
@@ -77,21 +77,21 @@ const MagmaCoordAdd: Monoid<Coord> = {
 
 ```typescript
 type Coord = {
-    x:number;
-    y:number;
-}
+    x: number;
+    y: number;
+};
 
 const MagmaCoordAdd: Monoid<Coord> = {
     concat: (first, second) => ({ x: first.x + second.x, y: first.y + second.y }),
-    empty: { x: 0, y: 0 }
+    empty: { x: 0, y: 0 },
 };
 ```
 
 而另一個有趣的例子是某種[函式](https://github.com/enricopolanski/functional-programming#modeling-composition-through-monoids)的也能成為 Monoid
 
 ```typescript
-import { flow, identity } from 'fp-ts/function';
-import { Endomorphism } from 'fp-ts/Endomorphism';
+import { Endomorphism } from "fp-ts/Endomorphism";
+import { flow, identity } from "fp-ts/function";
 
 export const getEndomorphismMonoid = <A>(): Monoid<Endomorphism<A>> => ({
     concat: flow,

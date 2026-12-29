@@ -4,11 +4,12 @@ permalink: "/posts/smart-uses-of-containers/index.html"
 date: 2023-05-29
 description: 透過容器來解釋 Functor、Monad，以及它能發揮什麼作用
 tags:
-  - Typescript
-  - Functional-Programming
-  - fp-ts
+    - Typescript
+    - Functional-Programming
+    - fp-ts
 heroImage: https://images.unsplash.com/photo-1607437817193-3b3b029b5b75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2670&q=80
 ---
+
 ![hero image](https://images.unsplash.com/photo-1607437817193-3b3b029b5b75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2670&q=80)
 
 學習 Functional Programming 時，你是否總是對 **Functor**、**Monad** 這兩個詞產生困惑，你不是第一個也不會是最後一個，這確實是大部分人學習 FP 的一道檻，但是如果從數學角度切入對我們一般人而言實在是太痛苦了，所以本篇從最簡單的容器帶你走過整個演變過程，並且去識別開發中最讓人頭痛的部份，以及一個特殊容器如何解決這些問題。
@@ -18,7 +19,7 @@ heroImage: https://images.unsplash.com/photo-1607437817193-3b3b029b5b75?ixlib=rb
 在識別一個 Functor / Monad 之前，首先我們來談一個最單純的容器型別，這裡我們叫他 `Container`
 
 ```ts
-type Container<T> = { value: T }
+type Container<T> = { value: T };
 ```
 
 ### of
@@ -27,9 +28,9 @@ type Container<T> = { value: T }
 
 ```ts
 function of<T>(value: T): Container<T> {
-  return {
-    value: value
-  }
+    return {
+        value: value,
+    };
 }
 ```
 
@@ -40,9 +41,9 @@ function of<T>(value: T): Container<T> {
 ```ts
 const containerX: Container<number> = of(1);
 
-const increase = (x: number) => x + 1
+const increase = (x: number) => x + 1;
 
-increase(containerX) // 被包裹住無法計算 
+increase(containerX); // 被包裹住無法計算
 ```
 
 我必須得把值從容器內拿出來做計算，並且因為他原本就在容器內所以我們還要把他放回去
@@ -66,10 +67,10 @@ const containerX: Container<number> = of(1);
 
 // 被迫更改為容器版本
 const increase = (containerX: Container<number>): Container<number> => {
-  return of(containerX.value + 1);
-}
+    return of(containerX.value + 1);
+};
 
-const result = increase(containerX)
+const result = increase(containerX);
 ```
 
 好了我們解決了因為在容器內無法計算的問題，但你會發現你一直在做這重複又無聊的動作，甚至他把你原本純淨無暇的 code 搞的髒髒的，這當然不能忍！程式必須維持優雅！
@@ -96,66 +97,66 @@ const result = map(containerX, increase);
 
 為什麼說是粗略呢？因為還有一些的條件要達成
 
-* Identity : `map(fa, a ⇒ a) = fa`
+- Identity : `map(fa, a ⇒ a) = fa`
 
-  ```ts
-  const fa: Container<number> = of(1);
-  
-  const id = (v) => v; 
-  
-  // 兩個動作的結果皆相等
-  map(fa, id) // Container<1>
-  id(fa) // Container<1>
-  ```
+    ```ts
+    const fa: Container<number> = of(1);
 
-* Composition：`map(fa, (a) ⇒ g(h(a))) = map(map(fa, h), g)`
+    const id = (v) => v;
 
-  ```ts
-  const fa: Container<number> = of(1);
-  
-  // h
-  const double = (v) => v * 2;
-  
-  // g
-  const square = (v) => v * v; 
-  
-  // 兩個動作的結果皆相等
-  map(fa, (a) => square(double(a))) // Container<4>
-  map(map(fa, double), square) // Container<4>
-  ```
+    // 兩個動作的結果皆相等
+    map(fa, id); // Container<1>
+    id(fa); // Container<1>
+    ```
+
+- Composition：`map(fa, (a) ⇒ g(h(a))) = map(map(fa, h), g)`
+
+    ```ts
+    const fa: Container<number> = of(1);
+
+    // h
+    const double = (v) => v * 2;
+
+    // g
+    const square = (v) => v * v;
+
+    // 兩個動作的結果皆相等
+    map(fa, (a) => square(double(a))); // Container<4>
+    map(map(fa, double), square); // Container<4>
+    ```
 
 相關連結
 
-* [Functor - HaskellWiki](https://wiki.haskell.org/Functor)
+- [Functor - HaskellWiki](https://wiki.haskell.org/Functor)
 
-* [Functor.ts | fp-ts (](https://gcanti.github.io/fp-ts/modules/Functor.ts.html)[gcanti.github.io](https://gcanti.github.io)[)](https://gcanti.github.io/fp-ts/modules/Functor.ts.html)
+- [Functor.ts | fp-ts (](https://gcanti.github.io/fp-ts/modules/Functor.ts.html)[gcanti.github.io](https://gcanti.github.io)[)](https://gcanti.github.io/fp-ts/modules/Functor.ts.html)
 
-* [Functor (functional programming) - Wikipedia](https://en.wikipedia.org/wiki/Functor\_\\(functional_programming\\))
+- [Functor (functional programming) - Wikipedia](<https://en.wikipedia.org/wiki/Functor_\\(functional_programming\\)>)
 
 ### flatMap
 
 現在 map 處理了一般 function 無法對容器做計算的問題，但另一個問題來了，如果我的function 是接收一個值返回一個容器呢？
 
 ```ts
-const double = (x: number): Container<number> => of(x * 2) 
+const double = (x: number): Container<number> => of(x * 2);
 ```
 
 我們嘗試用 map 執行看看，你會發現你會得到一個多疊一層容器的結果 `Container<Container<number>>`
 
 ```ts
-const containerX = of(1)
+const containerX = of(1);
 
 // Container<Container<number>>
-const result = map(containerX, double)
+const result = map(containerX, double);
 ```
 
 如果你又想做第二次 `double`，你不僅要多套一層 `map` 上去，而且結果變成三層的容器！如果想做更多次就會越套愈多，最後就是無止盡的套層。
 
 ```ts
-const containerX = of(1)
+const containerX = of(1);
 
 // Container<Container<number>>
-const result = map(containerX, double)
+const result = map(containerX, double);
 
 // Container<Container<Container<number>>>
 const result2 = map(result1, (c) => map(c, double));
@@ -167,33 +168,33 @@ const result2 = map(result1, (c) => map(c, double));
 
 ```ts
 function flatten<T>(container: Container<Container<T>>): Container<T> {
-  return container.value;
+    return container.value;
 }
 ```
 
 現在你可以
 
 ```ts
-const containerX = of(1)
+const containerX = of(1);
 
 // Container<Container<number>>
-const result = map(containerX, double)
+const result = map(containerX, double);
 
 // Container<number>
-const result2 = flatten(result)
+const result2 = flatten(result);
 
 // Container<Container<number>>
 const result3 = map(result2, double);
 
 // Container<number>
-const result4 = flatten(result3)
+const result4 = flatten(result3);
 ```
 
 似乎乾淨許多，但好像還不夠，每次都要自己解開實在是太繁瑣了，不如我們把 `flatten` 跟 `map` 組合在一起叫做 `flatMap`
 
 ```ts
 function flatMap<T, U>(container: Container<T>, fn: (a: T) => Container<U>): Container<U> {
-  return flatten(map(container, fn));
+    return flatten(map(container, fn));
 }
 ```
 
@@ -213,49 +214,49 @@ function flatMap<T, U>(container: Container<T>, fn: (a: T) => Container<U>): Con
 
 除了 Functor 嚴格上還有一些條件要達成，Monad 也有，你可以 follow Haskell 的 Monad laws
 
-* Left identity：`flatMap(of(a), f) = f(a)`
+- Left identity：`flatMap(of(a), f) = f(a)`
 
-  ```ts
-  const fn = (x: number) => of(x * 2);
-  
-  // 兩個動作的結果皆相等
-  flatMap(of(1), fn) // Container<2>
-  fn(1) // Container<2>
-  ```
+    ```ts
+    const fn = (x: number) => of(x * 2);
 
-* Right identity：`flatMap(fa, of) = fa`
+    // 兩個動作的結果皆相等
+    flatMap(of(1), fn); // Container<2>
+    fn(1); // Container<2>
+    ```
 
-  ```ts
-  const fa: Container<number> = of(1);
-  
-  // 兩個動作的結果皆相等
-  flatMap(fa, of) // Container<1>
-  fa // Container<1>
-  ```
+- Right identity：`flatMap(fa, of) = fa`
 
-* Associativity：`flatMap(flatMap(fa, g), h) = flatMap(fa, (a) ⇒ flatMap(g(a), h))`
+    ```ts
+    const fa: Container<number> = of(1);
 
-  ```ts
-  // g
-  const double = (x: number) => of(x * 2)
-  
-  // h
-  const square = (x: number) => of(x * x)
-  
-  const fa = of(1);
-  
-  // 兩個動作的結果皆相等
-  flatMap(flatMap(fa, double), square)
-  flatMap(fa, (a) => flatMap(double(a), square))
-  ```
+    // 兩個動作的結果皆相等
+    flatMap(fa, of); // Container<1>
+    fa; // Container<1>
+    ```
+
+- Associativity：`flatMap(flatMap(fa, g), h) = flatMap(fa, (a) ⇒ flatMap(g(a), h))`
+
+    ```ts
+    // g
+    const double = (x: number) => of(x * 2);
+
+    // h
+    const square = (x: number) => of(x * x);
+
+    const fa = of(1);
+
+    // 兩個動作的結果皆相等
+    flatMap(flatMap(fa, double), square);
+    flatMap(fa, (a) => flatMap(double(a), square));
+    ```
 
 相關連結
 
-* <https://wiki.haskell.org/Monad_laws>
+- <https://wiki.haskell.org/Monad_laws>
 
-* <https://en.wikipedia.org/wiki/Monad_(functional_programming)>
+- <https://en.wikipedia.org/wiki/Monad_(functional_programming)>
 
-* <https://gcanti.github.io/fp-ts/modules/Monad.ts.html>
+- <https://gcanti.github.io/fp-ts/modules/Monad.ts.html>
 
 ---
 
@@ -280,14 +281,13 @@ const value: number | undefined = undefined;
 
 const double = (x: number) => x * 2;
 
-if(value !== undefined){
-  const result = double(value);
+if (value !== undefined) {
+    const result = double(value);
 
-  // ...
+    // ...
 }
 
 //...
-
 ```
 
 直接改寫 function
@@ -296,10 +296,10 @@ if(value !== undefined){
 const value: number | undefined = undefined;
 
 const double = (x: number | undefined) => {
-  return x !== undefined ? x * 2 : undefined
+    return x !== undefined ? x * 2 : undefined;
 };
 
-const result = double(value)
+const result = double(value);
 
 // ...
 ```
@@ -313,48 +313,48 @@ Option 跟 Maybe 在表示一個**可能有可能無**的容器，通常我們�
 以下是一個簡易 Option 實做
 
 ```ts
-type Some<T> = { _tag: 'some'; value: T };
-type None<T> = { _tag: 'none' };
+type Some<T> = { _tag: "some"; value: T };
+type None<T> = { _tag: "none" };
 type Option<T> = Some<T> | None<T>;
 
 function none<T>(): None<T> {
-  return {
-    _tag: 'none',
-  };
+    return {
+        _tag: "none",
+    };
 }
 
 function of<T>(value: T): Option<T> {
-  return {
-    _tag: 'some',
-    value,
-  };
+    return {
+        _tag: "some",
+        value,
+    };
 }
 
 function map<T, U>(option: Option<T>, fn: (v: T) => U): Option<U> {
-  if (option._tag === 'some') {
-    return of(fn(option.value));
-  }
+    if (option._tag === "some") {
+        return of(fn(option.value));
+    }
 
-  return option;
+    return option;
 }
 
 function flatten<T>(option: Option<Option<T>>): Option<T> {
-  if (option._tag === 'some') {
-    return option.value;
-  }
-  return option;
+    if (option._tag === "some") {
+        return option.value;
+    }
+    return option;
 }
 
 function flatMap<T, U>(option: Option<T>, fn: (v: T) => Option<U>): Option<U> {
-  if (option._tag === 'some') {
-    return flatten(map(option, fn));
-  }
+    if (option._tag === "some") {
+        return flatten(map(option, fn));
+    }
 
-  return option;
+    return option;
 }
 ```
 
- 你可比較優雅的做完你要的操作
+你可比較優雅的做完你要的操作
 
 ```ts
 const value: Option<number> = of(2);
@@ -375,7 +375,7 @@ const double = (x: number) => x * 2;
 
 const square = (x: number) => x * x;
 
-const evenNumber = (x: number) => x % 2 === 0 ? of(x) : none() 
+const evenNumber = (x: number) => (x % 2 === 0 ? of(x) : none());
 
 const result = map(value, double);
 
@@ -392,32 +392,30 @@ const result3 = flatMap(result2, evenNumber);
 
 ```ts
 const divide = (a: number, b: number) => {
-  if (b === 0) {
-    throw new Error('Cannot divide by zero');
-  }
-  return a / b;
+    if (b === 0) {
+        throw new Error("Cannot divide by zero");
+    }
+    return a / b;
 };
 
-function fn(){
-
-  try {
-    const result = divide(10, 0);
-    // ... 
-  } catch(e) {
-    console.log(e);
-    // ...
-  }
+function fn() {
+    try {
+        const result = divide(10, 0);
+        // ...
+    } catch (e) {
+        console.log(e);
+        // ...
+    }
 }
-
 ```
 
 那這方法有什麼問題嘛？
 
 沒問題，他是對的，但他有兩個缺點
 
-* 你怎麼知道什麼時候要 `try catch` 什麼時候不用，今天我們用 `try catch` 是建立在我們知道我所使用的 function 會丟出錯誤，那每個人都必須到每個 function 原始碼看看到底有沒有機會丟出錯誤，並且 typescript 也不會在你使用的時候告訴你這件事。
+- 你怎麼知道什麼時候要 `try catch` 什麼時候不用，今天我們用 `try catch` 是建立在我們知道我所使用的 function 會丟出錯誤，那每個人都必須到每個 function 原始碼看看到底有沒有機會丟出錯誤，並且 typescript 也不會在你使用的時候告訴你這件事。
 
-* 這種方法也使我們的 code 變得髒亂，造成閱讀上的困難，typescript 也不會告訴你錯誤的形式到底是什麼，你只能一個一個對照。
+- 這種方法也使我們的 code 變得髒亂，造成閱讀上的困難，typescript 也不會告訴你錯誤的形式到底是什麼，你只能一個一個對照。
 
 ### Either
 
@@ -426,71 +424,70 @@ Either 用於表示**可能對也可能錯**的一種容器，對就是 Right �
 以下是簡易 Either 實作
 
 ```ts
-type Right<T> = { _tag: 'right'; value: T };
-type Left<T> = { _tag: 'left'; error: T };
+type Right<T> = { _tag: "right"; value: T };
+type Left<T> = { _tag: "left"; error: T };
 type Either<E, T> = Right<T> | Left<E>;
 
 function left<T>(error: T): Left<T> {
-  return {
-    _tag: 'left',
-    error,
-  };
+    return {
+        _tag: "left",
+        error,
+    };
 }
 
 function of<T>(value: T): Right<T> {
-  return {
-    _tag: 'right',
-    value,
-  };
+    return {
+        _tag: "right",
+        value,
+    };
 }
 
 function map<E, T, U>(either: Either<E, T>, fn: (a: T) => U): Either<E, U> {
-  if (either._tag === 'right') {
-    return of(fn(either.value));
-  }
-  return either;
+    if (either._tag === "right") {
+        return of(fn(either.value));
+    }
+    return either;
 }
 
 function flatten<E, E2, T>(either: Either<E, Either<E2, T>>): Either<E | E2, T> {
-  if (either._tag === 'right') {
-    return either.value;
-  }
-  return either;
+    if (either._tag === "right") {
+        return either.value;
+    }
+    return either;
 }
 
 function flatMap<E, T, E2, U>(
-  either: Either<E, T>,
-  fn: (a: T) => Either<E2, U>
+    either: Either<E, T>,
+    fn: (a: T) => Either<E2, U>,
 ): Either<E | E2, U> {
-  if (either._tag === 'right') {
-    return flatten(map(either, fn));
-  }
+    if (either._tag === "right") {
+        return flatten(map(either, fn));
+    }
 
-  return either;
+    return either;
 }
 ```
 
 那 Either 如何解決了上述問題？
 
-* 明確表明了這是一個有可能會出錯的結果，迫使開發者去處裡。
+- 明確表明了這是一個有可能會出錯的結果，迫使開發者去處裡。
 
-* 不會過度破壞主流程，使閱讀上更容易，並且明確表示錯誤型別是什麼
+- 不會過度破壞主流程，使閱讀上更容易，並且明確表示錯誤型別是什麼
 
 ```ts
 const divide = (a: number, b: number): Either<string, number> => {
-  if (b === 0) {
-    return left('Cannot divide by zero');
-  }
-  return of(a / b);
+    if (b === 0) {
+        return left("Cannot divide by zero");
+    }
+    return of(a / b);
 };
 
-function fn(){
+function fn() {
+    // 可以從 result 中得知這是個可能錯誤的結果，並且明確表明錯誤型別
+    const result: Either<string, number> = divide(10, 0);
 
-  // 可以從 result 中得知這是個可能錯誤的結果，並且明確表明錯誤型別
-  const result: Either<string, number> = divide(10, 0);
-
-  // 減少對主流程的破壞，使閱讀更加容易
-  const result2 = map(result, (x: number) => x * 2)
+    // 減少對主流程的破壞，使閱讀更加容易
+    const result2 = map(result, (x: number) => x * 2);
 }
 ```
 
@@ -498,34 +495,34 @@ function fn(){
 
 經過上述解說我們可以得知幾件事
 
-* 單純的容器本身沒什麼用處，但透過設計一個特殊容器能解決平時開發上繁瑣但你沒察覺的事。
+- 單純的容器本身沒什麼用處，但透過設計一個特殊容器能解決平時開發上繁瑣但你沒察覺的事。
 
-* 一個特定用途的容器可以促使開發者意識到該結果可能發生的狀況，並且在適當的時機處理它。
+- 一個特定用途的容器可以促使開發者意識到該結果可能發生的狀況，並且在適當的時機處理它。
 
-* `map` 用於解決容器無法直接使用一般函式的問題。
+- `map` 用於解決容器無法直接使用一般函式的問題。
 
-* `flatMap` 解決了當 `map` 應用一個**接收值返回容器函式**結果所造成的容器疊層問題。
+- `flatMap` 解決了當 `map` 應用一個**接收值返回容器函式**結果所造成的容器疊層問題。
 
-* 透過 `map` 跟 `flatMap`，可以降低因各種繁複的判斷式而影響程式主流程的複雜度。
+- 透過 `map` 跟 `flatMap`，可以降低因各種繁複的判斷式而影響程式主流程的複雜度。
 
 ### 更多不同種類的容器
 
 除了 Option / Maybe、Either，還有許多不同用途的容器
 
-* **Array / List**
+- **Array / List**
 
-  用於儲存一個有序列表
+    用於儲存一個有序列表
 
-* **IO / Task**\
+- **IO / Task**\
   處理與外界溝通的副作用（在 fp-ts IO 是指同步，Task 是指非同步）
 
-* **Reader**\
+- **Reader**\
   用於共享資訊讀取值的一個容器
 
-* **Writer**\
+- **Writer**\
   紀錄計算過程的細節
 
-* **State**\
+- **State**\
   管理共用資源
 
 ## 結論

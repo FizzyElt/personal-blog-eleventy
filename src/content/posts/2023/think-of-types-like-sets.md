@@ -4,9 +4,9 @@ permalink: "/posts/think-of-types-like-sets/index.html"
 date: 2023-04-16
 description: 透過集合的概念來思考程式的型別
 tags:
-  - Functional-Programming
-  - algebra
-  - set
+    - Functional-Programming
+    - algebra
+    - set
 ---
 
 作為一個 FP 愛好者，當你學習到某種程度時你多多少少會碰點數學，即便沒有直接接觸數學本身也會了解一下 FP 語言，**Haskell** 肯定聽過吧？
@@ -29,7 +29,7 @@ tags:
 
 ![](https://i.imgur.com/wpmbJRm.png)
 
-你可能也覺得這應該不是我需要的，所以就略過了（又是我），但 **fp-ts** 作者的文章就是從這裡開始說起，而你再仔細看一下整張圖最源頭 「**Magma**」的數學[定義](https://en.wikipedia.org/wiki/Magma_\(algebra\))，是由一個 **集合(set)** 跟一個 **運算(operation)** 組成。這太棒了，我們似乎找出了一些蛛絲馬跡，那這裡的**集合**到底代表什麼呢？
+你可能也覺得這應該不是我需要的，所以就略過了（又是我），但 **fp-ts** 作者的文章就是從這裡開始說起，而你再仔細看一下整張圖最源頭 「**Magma**」的數學[定義](<https://en.wikipedia.org/wiki/Magma_(algebra)>)，是由一個 **集合(set)** 跟一個 **運算(operation)** 組成。這太棒了，我們似乎找出了一些蛛絲馬跡，那這裡的**集合**到底代表什麼呢？
 
 ## 集合 Set
 
@@ -41,21 +41,21 @@ tags:
 
 以往學習程式語言，型別通常對開發者是一種標記，好讓讀的人知道這是什麼，當然以計算機的角度會是不同意義，所以我們這裡只討論開發者的感受。
 
-首先我們從 TS 常見的 *primitive type* 講起，最常見的有三個，`boolean` 、`number` 、 `string`
+首先我們從 TS 常見的 _primitive type_ 講起，最常見的有三個，`boolean` 、`number` 、 `string`
 
-* **boolean** : 只有 `true` 、`false` 兩種狀況
+- **boolean** : 只有 `true` 、`false` 兩種狀況
 
-* **number** : 包含正負整數、浮點數(有最大值跟最小值，但在這我們先不考慮)
+- **number** : 包含正負整數、浮點數(有最大值跟最小值，但在這我們先不考慮)
 
-* **string** : 字元的集合，在不限制字數情況下是無限多種組合
+- **string** : 字元的集合，在不限制字數情況下是無限多種組合
 
-或是利用 *primitive type* 組成的**複合型別**
+或是利用 _primitive type_ 組成的**複合型別**
 
 ```ts
 type Coord = {
-  x: number;
-  y: number;
-}
+    x: number;
+    y: number;
+};
 ```
 
 這些在日常開發上有做到提醒的作用，避免掉一些 bug，但除了 bug 之外我還在意一件事，那就是「**該型別到底涵蓋多少 elements ?**」。
@@ -79,6 +79,7 @@ type Boolean = true | false;
 ```ts
 type Number = Min_Number ... 0 | 1 | 2 ... Max_Number
 ```
+
 實在是好多我寫不完
 
 `string` 也是同理而且跟 `number` 很像，元素也非常多：
@@ -87,20 +88,20 @@ type Number = Min_Number ... 0 | 1 | 2 ... Max_Number
 type String = '' | 'a' | 'b' | ... | 'ab' | ...
 ```
 
-如果今天是元素量是有限的，並且量不多的話寫 *union type* 的形式當然是最好，這樣更能精確表達該型別一定會出現什麼，不可能出現什麼，像是一年只有 12 個月或是一星期只有 7 天
+如果今天是元素量是有限的，並且量不多的話寫 _union type_ 的形式當然是最好，這樣更能精確表達該型別一定會出現什麼，不可能出現什麼，像是一年只有 12 個月或是一星期只有 7 天
 
 ```ts
 type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
-type DayOfWeek = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun'
+type DayOfWeek = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun";
 ```
 
 那如果今天我要一個**偶數**的型別 `EvenNumber` 呢？元素很多，我們不可能一一寫出，並且你沒法在靜態檢查時檢查出來，唯一的辦法是寫一個 `function` 來限制它，這裡我們利用 `Option` 來表示，如果是 `Some` 那就是偶數，是 `None` 就不是偶數：
 
 ```ts
-function evenNumber(n: number): Option<number>{
-  if(Number.isInteger(n) && n % 2 === 0) return some(n);
-  return none()
+function evenNumber(n: number): Option<number> {
+    if (Number.isInteger(n) && n % 2 === 0) return some(n);
+    return none();
 }
 ```
 
@@ -116,16 +117,16 @@ function evenNumber(n: number): Option<number>{
 
 ```ts
 type Person = {
-  name: string;
-  age: number;
-  gender: 'Male' | 'Female' | 'None'
-}
+    name: string;
+    age: number;
+    gender: "Male" | "Female" | "None";
+};
 
 const person: Person = {
-  name: 'John',
-  age: 20,
-  gender: 'Male'
-}
+    name: "John",
+    age: 20,
+    gender: "Male",
+};
 ```
 
 而 `person` 這個變數就是 `Person` 集合裡的一個元素。
@@ -137,27 +138,26 @@ const person: Person = {
 對於識別一個 type 是 **Sum Type** 還是 **Product Type** 網路上有很多方法，但對我而言都不夠明確，你能識別以下幾個 type 嘛 ?
 
 ```ts
-type Color = [number, number, number]  // r, g, b
+type Color = [number, number, number]; // r, g, b
 
 type Coord = {
-  x: number;
-  y: number;
-}
+    x: number;
+    y: number;
+};
 
-type Diection = 'up' | 'down' | 'left' | 'right';
-
+type Diection = "up" | "down" | "left" | "right";
 
 type Milk = {
-  // ...
-}
+    // ...
+};
 
 type Tea = {
-  // ...
-}
+    // ...
+};
 
 type Coffee = {
-  // ...
-}
+    // ...
+};
 
 type Drink = Milk | Tea | Coffee;
 ```

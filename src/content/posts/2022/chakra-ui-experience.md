@@ -32,6 +32,7 @@ tags: ["Chakra-UI", "UI-framework"]
 ## 學習要點
 
 在學習使用 Chakra-UI 前必須先知道它的核心組件`Box`，所有其他 Chakra 組件都是基於 **Box** 製作的，以下是 **Box** 在官方文件的敘述。
+
 > Box is the most abstract component on top of which all other Chakra UI components are built. By default, it renders a div element.
 
 雖然這代表你可以全部用 Box 拼出來所有的東西，但這並不是一個好的作法，我會更建議善加利用其他組件來製作畫面，因為其他組件不僅能跟 Box 一樣撰寫非常多樣式，同時會附帶一些額外功能，如 Stack、SimpleGrid 等等。
@@ -53,22 +54,24 @@ tags: ["Chakra-UI", "UI-framework"]
 
 - ### components
 
-   每個組件客製化主要分為三部分：**baseStyles**、**sizes**、**variants**，最常見會設定的就是 Button、Input、CheckBox、Radio 等等，但有個地方需要注意，就是有些組件是由幾個小零件組成（如：Input），所以在寫 config 的時候不一定是直接寫 style 就 ok 了，有時候會需要這樣寫：
+    每個組件客製化主要分為三部分：**baseStyles**、**sizes**、**variants**，最常見會設定的就是 Button、Input、CheckBox、Radio 等等，但有個地方需要注意，就是有些組件是由幾個小零件組成（如：Input），所以在寫 config 的時候不一定是直接寫 style 就 ok 了，有時候會需要這樣寫：
 
-   ```javascript
-   {
-      //...
-      variants:{
-        solid:{ // 型態的名稱
-          control:{ // 組件的某個部件的稱呼
-            color:"red"
-          }
+    ```javascript
+    {
+        //...
+        variants: {
+            solid: {
+                // 型態的名稱
+                control: {
+                    // 組件的某個部件的稱呼
+                    color: "red";
+                }
+            }
         }
-      }
-   }
-   ```
+    }
+    ```
 
-   但 Chakra-UI 在這部份似乎沒有詳細描述哪些組件會分零件，所以我的辦法是直接看 default theme 的 source code，雖然有點麻煩但 code 本身不難懂，所以通常都有解。
+    但 Chakra-UI 在這部份似乎沒有詳細描述哪些組件會分零件，所以我的辦法是直接看 default theme 的 source code，雖然有點麻煩但 code 本身不難懂，所以通常都有解。
 
 雖然 Chakra 還有非常多有趣的設定等著我們去發揮，但入門只要先掌握好上述三個，就可以體會到 Chakra 強大。
 

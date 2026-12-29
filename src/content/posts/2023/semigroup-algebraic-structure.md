@@ -26,7 +26,7 @@ $$((1+2)+3) = (1+(2+3)) = 6$$
 
 $$((1*2)*3) = (1*(2*3)) = 6$$
 
-在 [***fp-ts*** interface](https://github.com/gcanti/fp-ts/blob/master/src/Semigroup.ts#L57) 為
+在 [_**fp-ts**_ interface](https://github.com/gcanti/fp-ts/blob/master/src/Semigroup.ts#L57) 為
 
 ```typescript
 interface Semigroup<A> extends Magma<A> {}
@@ -39,12 +39,12 @@ interface Semigroup<A> extends Magma<A> {}
 
 ```typescript
 type Coord = {
-  x: number;
-  y: number;
+    x: number;
+    y: number;
 };
 
 const MagmaCoordAdd: Magma<Coord> = {
-  concat: (first, second) => ({ x: first.x + second.x, y: first.y + second.y }),
+    concat: (first, second) => ({ x: first.x + second.x, y: first.y + second.y }),
 };
 
 const coordA: Coord = { x: 2, y: 5 };
@@ -56,7 +56,7 @@ const res1 = MagmaCoordAdd.concat(MagmaCoordAdd.concat(coordA, coordB), coordC);
 // (a + (b + c))
 const res2 = MagmaCoordAdd.concat(coordA, MagmaCoordAdd.concat(coordB, coordC));
 
-res1 === res2 // true
+res1 === res2; // true
 ```
 
 自己嘗試過後是有的，所以我們可以說 type **Coord** 相加是一個 **Semigroup**。
@@ -66,29 +66,32 @@ res1 === res2 // true
 還有些在程式裡擁有 **Semigroup** 特性的 **Magma**，像是**字串相加、&&、||**。
 
 ```typescript
-('a' + 'b') + 'c' === 'a' + ('b' + 'c')
-(true && false) && true === true && (false && true)
-(true || false) || false === true || (false || false)
+("a" + "b" + "c" === "a" + ("b" + "c")(true && false) &&
+    true === true &&
+    (false && true)(true || false)) ||
+    false === true ||
+    false ||
+    false;
 ```
 
 而在這篇[文章](https://github.com/enricopolanski/functional-programming#definition-of-a-semigroup)中提了兩個有趣的案例，可以自己實驗看看
 
 ```typescript
-import { Semigroup } from 'fp-ts/Semigroup'
+import { Semigroup } from "fp-ts/Semigroup";
 
 /** Always return the first argument */
 const first = <A>(): Semigroup<A> => ({
-  concat: (first, _second) => first
-})
+    concat: (first, _second) => first,
+});
 ```
 
 ```typescript
-import { Semigroup } from 'fp-ts/Semigroup'
+import { Semigroup } from "fp-ts/Semigroup";
 
 /** Always return the second argument */
 const last = <A>(): Semigroup<A> => ({
-  concat: (_first, second) => second
-})
+    concat: (_first, second) => second,
+});
 ```
 
 ### 參考資訊

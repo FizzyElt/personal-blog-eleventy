@@ -12,7 +12,6 @@ tags: ["Functional-Programming"]
 
 大概在去年，因緣際會下我接觸了 Functional Programming，當初想學習的原因是我想把前端專案中組件內雜亂的 function 跟 state 寫的更漂亮更整潔。在初期我應用了 pure function、immutable 想法寫程式有了不錯成效之後，我也進一步使用 lodash 內的 fp 做一些 function 的組合應用。
 
-
 ### Pure function
 
 這大概是 FP 中最核心的一部分，也是最值得花時間的部分，不僅對為你學習 FP 打下紮實的基礎也對任何程式都是有幫助的，每個 function 都有明確的輸入輸出並且不影響任何外部的變數，這使我們不必過度的去堤防其他人在 function 內部做了各種額外得動作，導致發生非預期結果。

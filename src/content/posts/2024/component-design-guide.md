@@ -4,7 +4,7 @@ permalink: "/posts/component-design-guide/index.html"
 date: 2024-02-20
 description: 我對元件設計的一些看法
 tags:
-  - Front-End
+    - Front-End
 ---
 
 本篇不討論該用什麼 UI 框架，而是將我在開發元件中發現的現象以及考量的重點紀錄下來，或許能給剛開始練習設計通用元件的你一個參考。
@@ -73,35 +73,35 @@ tags:
 
 ```jsx
 const Component = () => {
-  // ...
+    // ...
 
-  return (
-    <div>
-      {isLayoutA ? (
-        <div></div>
-      ) : (
+    return (
         <div>
-          <p></p>
-        </div>
-      )}
+            {isLayoutA ? (
+                <div></div>
+            ) : (
+                <div>
+                    <p></p>
+                </div>
+            )}
 
-      <div>
-        {isLayoutA ? (
-          <ul>
-            <li></li>
-            <li></li>
-            <li></li>
-          </ul>
-        ) : (
-          <ol>
-            <li></li>
-            <li></li>
-            <li></li>
-          </ol>
-        )}
-      </div>
-    </div>
-  );
+            <div>
+                {isLayoutA ? (
+                    <ul>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ul>
+                ) : (
+                    <ol>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ol>
+                )}
+            </div>
+        </div>
+    );
 };
 ```
 
@@ -109,39 +109,39 @@ const Component = () => {
 
 ```jsx
 const Component = () => {
-  // ...
+    // ...
 
-  if (isLayoutA) {
+    if (isLayoutA) {
+        return (
+            <div>
+                <div></div>
+
+                <div>
+                    <ul>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ul>
+                </div>
+            </div>
+        );
+    }
+
     return (
-      <div>
-        <div></div>
-
         <div>
-          <ul>
-            <li></li>
-            <li></li>
-            <li></li>
-          </ul>
+            <div>
+                <p></p>
+            </div>
+
+            <div>
+                <ol>
+                    <li></li>
+                    <li></li>
+                    <li></li>
+                </ol>
+            </div>
         </div>
-      </div>
     );
-  }
-
-  return (
-    <div>
-      <div>
-        <p></p>
-      </div>
-
-      <div>
-        <ol>
-          <li></li>
-          <li></li>
-          <li></li>
-        </ol>
-      </div>
-    </div>
-  );
 };
 ```
 

@@ -9,12 +9,12 @@ tags: ["Typescript", "Functional-Programming", "fp-ts", "algebra"]
 **Magma** 為代數結構的一種，擁有最單純定義，卻是其他代數結構的基礎。
 
 ## 定義
- 
+
 有一個集合與運算 $(M,\bullet)$，隨意取出 $M$ 中兩個元素 $a$ 和 $b$，將兩者做運算的結果仍為集合 $M$ 內的元素。
 
 $$a,b\in M \Longrightarrow a \bullet b \in M$$
 
-而在 ***fp-ts*** 的 [interface](https://github.com/gcanti/fp-ts/blob/master/src/Magma.ts#L20) 是這樣定義的
+而在 _**fp-ts**_ 的 [interface](https://github.com/gcanti/fp-ts/blob/master/src/Magma.ts#L20) 是這樣定義的
 
 ```typescript
 interface Magma<A> {
@@ -30,7 +30,7 @@ interface Magma<A> {
 
 ```typescript
 const MagmaAdd: Magma<number> = {
-  concat: (first, second) => first + second,
+    concat: (first, second) => first + second,
 };
 ```
 
@@ -38,12 +38,12 @@ const MagmaAdd: Magma<number> = {
 
 ```typescript
 type Coord = {
-  x: number;
-  y: number;
+    x: number;
+    y: number;
 };
 
 const MagmaCoordAdd: Magma<Coord> = {
-  concat: (first, second) => ({ x: first.x + second.x, y: first.y + second.y }),
+    concat: (first, second) => ({ x: first.x + second.x, y: first.y + second.y }),
 };
 ```
 
