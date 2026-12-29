@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 export async function buildClient(): Promise<void> {
-    for (const entry of ["theme", "mermaid"]) {
+    for (const entry of ["theme", "mermaid", "pipeline"]) {
         const result = await build({
             entryPoints: [`src/client/${entry}.ts`],
             outfile: `.generated/${entry}.js`,

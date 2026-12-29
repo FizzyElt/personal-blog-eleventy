@@ -131,6 +131,7 @@ export default async function config(eleventyConfig: UserConfig) {
     eleventyConfig.addPassthroughCopy({
         ".generated/mermaid.js": "assets/mermaid.js",
         ".generated/theme.js": "assets/theme.js",
+        ".generated/pipeline.js": "assets/pipeline.js",
     });
     eleventyConfig.addPassthroughCopy("src/assets");
     eleventyConfig.addPassthroughCopy({

@@ -476,3 +476,68 @@ mark {
         padding: 1rem;
     }
 }
+
+.pipeline {
+    background: var(--surface);
+    border: 1px solid var(--lightgray);
+    border-radius: 0.65rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font:
+        0.9rem/2.3 ui-monospace,
+        "Cascadia Code",
+        monospace;
+    overflow-wrap: anywhere;
+}
+
+.pipeline select,
+.pipeline button,
+.branches a {
+    color: var(--secondary);
+    background: var(--highlight);
+    border-radius: 0.3rem;
+    padding: 0.2rem 0.35rem;
+}
+
+.pipeline select,
+.pipeline button {
+    font: inherit;
+    line-height: 1.6;
+    max-width: 100%;
+    border: 0;
+    cursor: pointer;
+    field-sizing: content;
+}
+
+.pipeline option {
+    background: var(--light);
+}
+
+.pipeline select:hover,
+.pipeline button:hover,
+.branches a:hover {
+    text-decoration: underline;
+}
+
+.pipeline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--lightgray);
+}
+
+.pipeline output {
+    margin-inline-start: auto;
+    color: var(--muted);
+}
+
+.branches strong {
+    color: light-dark(#854427, #efb898);
+}
+
+.branches span {
+    color: var(--muted);
+}
