@@ -9,11 +9,11 @@
         "build": "eleventy --config=eleventy.config.ts",
         "watch": "eleventy --config=eleventy.config.ts --watch",
         "typecheck": "tsc --project tsconfig.json && tsc --project tsconfig.browser.json",
-        "predeploy": "npm run build",
+        "predeploy": "pnpm run build",
         "fmt": "oxfmt",
         "deploy": "wrangler deploy",
         "preview:cloudflare": "wrangler dev",
-        "build:ci": "npm run typecheck && npm run build"
+        "build:ci": "pnpm run typecheck && pnpm run build"
     },
     "devDependencies": {
         "@11ty/eleventy": "^3.1.6",
@@ -38,5 +38,6 @@
     },
     "engines": {
         "node": ">=24"
-    }
+    },
+    "packageManager": "pnpm@12.30.1"
 }

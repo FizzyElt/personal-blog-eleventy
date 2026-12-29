@@ -30,13 +30,14 @@
 
 ## 指令與 TypeScript
 
-| 指令                | 用途                          |
-| ------------------- | ----------------------------- |
-| `npm run dev`       | 建置、監看與本機伺服器        |
-| `npm run watch`     | 建置與監看                    |
-| `npm run build`     | 產出 `_site/`                 |
-| `npm run typecheck` | 分別檢查 Node.js 與瀏覽器程式 |
-| `npm run build:ci`  | 型別檢查後建置                |
+| 指令                 | 用途                                |
+| -------------------- | ----------------------------------- |
+| `pnpm run dev`       | 建置、監看與本機伺服器              |
+| `pnpm run watch`     | 建置與監看                          |
+| `pnpm run build`     | 產出 `_site/`                       |
+| `pnpm run fmt`       | 格式化檔案，加上 `--check` 可只檢查 |
+| `pnpm run typecheck` | 分別檢查 Node.js 與瀏覽器程式       |
+| `pnpm run build:ci`  | 型別檢查後建置                      |
 
 Node.js 24 以 Type Stripping（型別移除）啟動設定檔；設定中載入 `tsx/esm`，讓 Eleventy 能執行 TSX 模板。本地 import 保留 `.ts` 或 `.tsx` 副檔名。執行與建置不會代替型別檢查。
 
@@ -112,7 +113,7 @@ Eleventy 關閉 Markdown 的 Liquid 預處理，使 `{{ title }}`、`{% raw %}` 
 
 `base.11ty.tsx` 透過 `ogImage` 短碼取得圖片路徑，再以 `absoluteUrl` 轉成絕對網址，同時提供給 `og:image` 與 `twitter:image`。
 
-執行 `npm run dev` 後，檢視文章 HTML 的 `og:image`，取出 `/og-images/圖片雜湊.png` 路徑並在本機伺服器開啟。額外的 HTML/SVG 預覽頁已關閉，只輸出最終 PNG。
+執行 `pnpm run dev` 後，檢視文章 HTML 的 `og:image`，取出 `/og-images/圖片雜湊.png` 路徑並在本機伺服器開啟。額外的 HTML/SVG 預覽頁已關閉，只輸出最終 PNG。
 
 卡片使用固定明亮配色。標題依長度調整字級，摘要過長時截短；沒有摘要或日期時省略對應區域。字型只在建置時讀取，不會發布至網站，更換後需重新啟動開發伺服器。
 
@@ -122,4 +123,4 @@ Eleventy 關閉 Markdown 的 Liquid 預處理，使 `{{ title }}`、`{% raw %}` 
 
 ## 依賴維護
 
-更新套件後執行 `npm run build:ci`，並以瀏覽器確認頁面與分享圖片。使用 `npm audit` 查看當下的依賴問題；強制修復前先確認相容性。
+更新套件後執行 `pnpm run build:ci`，並以瀏覽器確認頁面與分享圖片。使用 `pnpm audit` 查看當下的依賴問題；強制修復前先確認相容性。

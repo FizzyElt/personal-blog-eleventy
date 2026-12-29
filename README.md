@@ -4,21 +4,22 @@ FizzyElt 的個人部落格，使用 Eleventy、Markdown 與 TSX（模板）建�
 
 ## 快速開始
 
-使用 Node.js 24 以上，版本設定見 `.node-version`。
+使用 Node.js 24 以上與 pnpm 12.30.1，版本設定見 `.node-version`。
 
 ```sh
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
 開發伺服器預設位於 http://localhost:8080。
 
 ```sh
-npm run typecheck
-npm run build
+pnpm run fmt --check
+pnpm run typecheck
+pnpm run build
 ```
 
-靜態網站輸出至 `_site/`。`npm run build:ci` 依序執行型別檢查與建置；`npm run deploy` 先建置再部署。
+靜態網站輸出至 `_site/`。`pnpm run build:ci` 依序執行型別檢查與建置；`pnpm run deploy` 先建置再部署。
 
 ## 文件
 

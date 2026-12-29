@@ -17,9 +17,10 @@ Cloudflare Workers Builds 使用以下設定；GitHub 授權與分支連接由 C
 | ----------------------------- | --------------------------------------------------------- |
 | Production branch             | `main`                                                    |
 | Root directory                | `/`                                                       |
-| Build command                 | `npm run build:ci`                                        |
-| Deploy command                | `npx wrangler deploy`                                     |
+| Build command                 | `pnpm run build:ci`                                       |
+| Deploy command                | `pnpm exec wrangler deploy`                               |
 | Build variable `NODE_VERSION` | `24`                                                      |
+| Build variable `PNPM_VERSION` | `12.30.1`                                                 |
 | Build variable `SITE_URL`     | `https://personal-blog-eleventy.fizzyelt8786.workers.dev` |
 
 修改完成後 commit 並 push 至 `main`。`build:ci` 依序執行型別檢查與建置；發布後，在 Cloudflare Builds 確認對應 commit SHA 的建置及部署結果。
@@ -29,17 +30,17 @@ Cloudflare Workers Builds 使用以下設定；GitHub 授權與分支連接由 C
 安裝依賴後，可使用 Wrangler 模擬靜態資源路由：
 
 ```sh
-npm run build
-npm run preview:cloudflare
+pnpm run build
+pnpm run preview:cloudflare
 ```
 
-手動發布前，以 `npx wrangler login` 登入 Cloudflare，再執行：
+手動發布前，以 `pnpm exec wrangler login` 登入 Cloudflare，再執行：
 
 ```sh
-npm run deploy
+pnpm run deploy
 ```
 
-`predeploy` 會先執行建置。部署前可執行 `npx wrangler deploy --dry-run` 檢查設定而不發布。多帳戶時，以 `CLOUDFLARE_ACCOUNT_ID` 指定帳戶；登入憑證不加入版控。
+`predeploy` 會先執行建置。部署前可執行 `pnpm exec wrangler deploy --dry-run` 檢查設定而不發布。多帳戶時，以 `CLOUDFLARE_ACCOUNT_ID` 指定帳戶；登入憑證不加入版控。
 
 刪除文章、更改網址或草稿狀態後，依[建置產物說明](development.md#建置產物)清理舊輸出再發布。文章預覽圖會隨 `_site/` 一起部署，不需另外設定圖片服務。
 

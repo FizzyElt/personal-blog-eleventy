@@ -59,6 +59,6 @@ socialImageAlt: 封面內容說明
 
 ## 預覽與發布
 
-執行 `npm run dev`，確認文章、日期、連結、公式、圖表和明暗主題，再依[部署指南](cloudflare.md)發布。Markdown 支援及相關程式位置見[開發指南](development.md)。
+執行 `pnpm run dev`，確認文章、日期、連結、公式、圖表和明暗主題，再依[部署指南](cloudflare.md)發布。Markdown 支援及相關程式位置見[開發指南](development.md)。
 
 刪除文章、更改網址或將已公開文章改成草稿後，依[建置產物說明](development.md#建置產物)清理舊輸出再建置。
