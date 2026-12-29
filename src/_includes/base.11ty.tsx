@@ -4,8 +4,11 @@ import type { TemplateData, TemplateHelpers } from "../../types/templates.ts";
 
 import Footer from "./footer.tsx";
 
-const bird = readFileSync(new URL("../assets/favicon-medium.svg", import.meta.url), "utf8");
-const smallBird = readFileSync(new URL("../assets/favicon-small.svg", import.meta.url), "utf8");
+const bird = readFileSync(new URL("../assets/favicon-perch.svg", import.meta.url), "utf8");
+const smallBird = readFileSync(
+    new URL("../assets/favicon-perch-small.svg", import.meta.url),
+    "utf8",
+);
 
 export default async function (this: TemplateHelpers, data: TemplateData) {
     const {
@@ -44,7 +47,7 @@ export default async function (this: TemplateHelpers, data: TemplateData) {
                 <meta name="description" content={metaDescription} />
                 <link rel="canonical" href={url} />
                 <link rel="icon" type="image/png" href="/assets/favicon.png" />
-                <link rel="icon" type="image/svg+xml" href="/assets/favicon-small.svg" />
+                <link rel="icon" type="image/svg+xml" href="/assets/favicon-perch-small.svg" />
                 <meta property="og:site_name" content={site.name} />
                 <meta property="og:locale" content="zh_TW" />
                 <meta property="og:type" content={isArticle ? "article" : "website"} />

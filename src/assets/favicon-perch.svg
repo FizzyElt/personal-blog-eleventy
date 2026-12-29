@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="161 190 700 700" class="perched-bird" fill="currentColor" aria-hidden="true">
+  <style>
+    .perched-bird { color: var(--dark, #04232b); }
+    @media (prefers-color-scheme: dark) {
+      .perched-bird { color: var(--dark, #ebebec); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .perched-bird path {
+        stroke-dasharray: 1;
+        animation: perch-draw .65s ease-in-out both;
+      }
+      .perched-bird .bud { animation-delay: .38s; animation-duration: .27s; }
+      .perched-bird .tail { animation-delay: .4s; }
+      .perched-bird .feet { animation-delay: .62s; }
+      .perched-bird .body { animation-delay: .8s; animation-duration: 1s; }
+      .perched-bird .wing { animation-delay: 1.4s; }
+      .perched-bird .eye { animation: perch-open .4s ease-out 1.8s both; }
+      .perched-bird circle { transform-box: fill-box; transform-origin: center; }
+      .site-brand:hover .perched-bird circle, .perched-bird:hover circle {
+        animation: perch-blink .32s ease-in-out;
+      }
+    }
+    @keyframes perch-draw {
+      0% { stroke-dashoffset: 1; fill-opacity: 0; opacity: 0; }
+      2% { opacity: 1; }
+      55% { fill-opacity: 0; }
+      100% { stroke-dashoffset: 0; fill-opacity: 1; }
+    }
+    @keyframes perch-open { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes perch-blink { 45%, 55% { transform: scaleY(.08); } }
+  </style>
+  <defs>
+    <mask id="perch-eye" maskUnits="userSpaceOnUse" x="160" y="190" width="700" height="700">
+      <rect x="160" y="190" width="700" height="700" fill="white"/>
+      <g class="eye"><circle cx="545" cy="260" r="16" fill="black"/></g>
+    </mask>
+  </defs>
+  <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <g fill="none" stroke-width="22">
+      <path pathLength="1" d="M270 604C274 640 304 663 344 663H680C721 663 749 639 752 604"/>
+      <path class="bud" pathLength="1" d="M686 625Q686 598 718 595"/>
+    </g>
+    <path class="tail" stroke-width="7" pathLength="1" d="M326 847L420 616Q456 588 484 548L505 585 445 739Q433 770 406 785L469 633 451 633 383 804Q367 843 334 855Q324 858 326 847Z"/>
+    <path class="feet" pathLength="1" stroke-width="17" fill="none" d="M532 676 496 586M604 676 548 568"/>
+    <path class="body" pathLength="1" stroke-width="7" mask="url(#perch-eye)" d="M461 597 484 548C575 555 640 476 636 393C612 425 551 427 526 377Q512 352 498 346C548 302 493 282 430 281Q450 259 494 252C540 171 658 237 645 357C691 490 554 599 461 597Z"/>
+    <path class="wing" pathLength="1" stroke-width="7" d="M414 580C432 471 426 424 475 367C539 401 496 517 414 580Z"/>
+  </g>
+</svg>
