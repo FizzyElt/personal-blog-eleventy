@@ -52,3 +52,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     applyTheme();
 });
+
+// Render the drawing in discrete frames for tab bars that only display static SVGs.
+document.addEventListener("DOMContentLoaded", () => {
+    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+    const source = document.querySelector<SVGSVGElement>(".brand-icon svg");
+    if (!icon || !source) return;
+
+    const bird = source.cloneNode(true) as SVGSVGElement;
+    bird.querySelectorAll("style, .facets").forEach((element) => element.remove());
+    bird.setAttribute("stroke-width", "5");
+    bird.querySelector("g")?.removeAttribute("stroke-width");
+    const paths = bird.querySelectorAll("path");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+
+    const draw = () => {
+        window.clearTimeout(timer);
+        bird.setAttribute("color", getComputedStyle(source).color);
+        let frame = reduced.matches ? 16 : 0;
+        const update = () => {
+            paths.forEach((path, index) => {
+                path.setAttribute("stroke-dasharray", "1");
+                path.setAttribute(
+                    "stroke-dashoffset",
+                    String(Math.max(0, Math.min(1, 1 - (frame - index * 2) / 10))),
+                );
+            });
+            icon.href = "data:image/svg+xml," + encodeURIComponent(bird.outerHTML);
+            if (++frame <= 16) timer = window.setTimeout(update, 100);
+        };
+        update();
+    };
+
+    window.addEventListener("themechange", () => {
+        for (const animation of source.getAnimations({ subtree: true })) {
+            animation.currentTime = 0;
+            animation.play();
+        }
+        draw();
+    });
+    reduced.addEventListener("change", draw);
+    draw();
+});

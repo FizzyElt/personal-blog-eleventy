@@ -99,12 +99,21 @@ nav a {
 }
 
 nav .site-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-inline-end: auto;
     padding-inline-start: 0;
     font-size: 1.2rem;
     font-weight: 750;
     letter-spacing: -0.025em;
     color: var(--dark);
+}
+
+.brand-icon svg {
+    display: block;
+    width: 3.25rem;
+    height: 3.25rem;
 }
 
 nav a:hover,

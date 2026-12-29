@@ -1,6 +1,10 @@
+import { readFileSync } from "node:fs";
+
 import type { TemplateData, TemplateHelpers } from "../../types/templates.ts";
 
 import Footer from "./footer.tsx";
+
+const bird = readFileSync(new URL("../assets/favicon.svg", import.meta.url), "utf8");
 
 export default async function (this: TemplateHelpers, data: TemplateData) {
     const {
@@ -39,6 +43,7 @@ export default async function (this: TemplateHelpers, data: TemplateData) {
                 <meta name="description" content={metaDescription} />
                 <link rel="canonical" href={url} />
                 <link rel="icon" type="image/png" href="/assets/favicon.png" />
+                <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
                 <meta property="og:site_name" content={site.name} />
                 <meta property="og:locale" content="zh_TW" />
                 <meta property="og:type" content={isArticle ? "article" : "website"} />
@@ -71,6 +76,7 @@ export default async function (this: TemplateHelpers, data: TemplateData) {
                         href="/"
                         aria-current={page.url === "/" ? "page" : undefined}
                     >
+                        <span className="brand-icon" dangerouslySetInnerHTML={{ __html: bird }} />
                         FizzyElt
                     </a>
                     {[
