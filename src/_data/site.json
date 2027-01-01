@@ -4,6 +4,10 @@
     "url": "https://personal-blog-eleventy.fizzyelt8786.workers.dev",
     "image": "/assets/social-cover.png",
     "imageAlt": "FizzyElt：程式、生活與心靈成長",
+    "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
     "footerLinks": [
         {
             "label": "GitHub",
